@@ -1,0 +1,12 @@
+# Dataset — baixar diretamente do Kaggle (link no README)
+data/raw/*.csv
+
+# Logs
+*.log
+
+# VS Code
+.vscode/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

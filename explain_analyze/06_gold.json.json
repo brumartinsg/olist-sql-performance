@@ -1,0 +1,20 @@
+[
+  {
+    "QUERY PLAN": "Sort  (cost=50.08..51.83 rows=700 width=88) (actual time=0.013..0.014 rows=24 loops=1)"
+  },
+  {
+    "QUERY PLAN": "  Sort Key: month"
+  },
+  {
+    "QUERY PLAN": "  Sort Method: quicksort  Memory: 26kB"
+  },
+  {
+    "QUERY PLAN": "  ->  Seq Scan on monthly_orders  (cost=0.00..17.00 rows=700 width=88) (actual time=0.003..0.004 rows=24 loops=1)"
+  },
+  {
+    "QUERY PLAN": "Planning Time: 0.083 ms"
+  },
+  {
+    "QUERY PLAN": "Execution Time: 0.024 ms"
+  }
+]

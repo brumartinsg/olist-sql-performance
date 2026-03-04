@@ -1,0 +1,41 @@
+[
+  {
+    "QUERY PLAN": "GroupAggregate  (cost=19591.06..20999.63 rows=22 width=80) (actual time=201.143..231.187 rows=24 loops=1)"
+  },
+  {
+    "QUERY PLAN": "  Group Key: (date_trunc('month'::text, (o.order_purchase_timestamp AT TIME ZONE 'America/Sao_Paulo'::text)))"
+  },
+  {
+    "QUERY PLAN": "  ->  Sort  (cost=19591.06..19872.69 rows=112650 width=53) (actual time=201.078..212.058 rows=112650 loops=1)"
+  },
+  {
+    "QUERY PLAN": "        Sort Key: (date_trunc('month'::text, (o.order_purchase_timestamp AT TIME ZONE 'America/Sao_Paulo'::text))), o.order_id"
+  },
+  {
+    "QUERY PLAN": "        Sort Method: quicksort  Memory: 11873kB"
+  },
+  {
+    "QUERY PLAN": "        ->  Hash Join  (cost=5854.42..10138.89 rows=112650 width=53) (actual time=23.666..95.951 rows=112650 loops=1)"
+  },
+  {
+    "QUERY PLAN": "              Hash Cond: (oi.order_id = o.order_id)"
+  },
+  {
+    "QUERY PLAN": "              ->  Seq Scan on order_items oi  (cost=0.00..3425.50 rows=112650 width=45) (actual time=0.003..7.589 rows=112650 loops=1)"
+  },
+  {
+    "QUERY PLAN": "              ->  Hash  (cost=4611.41..4611.41 rows=99441 width=41) (actual time=23.552..23.553 rows=99441 loops=1)"
+  },
+  {
+    "QUERY PLAN": "                    Buckets: 131072  Batches: 1  Memory Usage: 8114kB"
+  },
+  {
+    "QUERY PLAN": "                    ->  Seq Scan on orders o  (cost=0.00..4611.41 rows=99441 width=41) (actual time=1.318..10.591 rows=99441 loops=1)"
+  },
+  {
+    "QUERY PLAN": "Planning Time: 0.510 ms"
+  },
+  {
+    "QUERY PLAN": "Execution Time: 231.751 ms"
+  }
+]
